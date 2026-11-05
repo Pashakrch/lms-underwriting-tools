@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         LMS UW Assistant
 // @namespace    https://github.com/PashaKrch/lms-underwriting-tools
-// @version      1.8
+// @version      1.9
 // @description  Combined LMS underwriting helper menu with optional UW modules.
 // @author       Pavlo Korochenko
 // @match        *://*/*
@@ -78,14 +78,13 @@
   };
 
   const RELEASE_NOTES = {
-    version: '1.8',
+    version: '1.9',
     storageKey: 'lms-uw-assistant-release-notes-seen-v1',
-    title: '🛠️ LMS UW Assistant updated to v1.8',
+    title: '🛠️ LMS UW Assistant updated to v1.9',
     lines: [
       "What's new:",
-      '• Added ABA Number Matcher: "Check" button next to each ABA Number on the customer page',
-      '• Checks the ABA against the Google Sheet list in real time (✓ On the list / ✗ Not on the list)',
-      '• "i" button shows Remarks from the sheet for matched ABAs'
+      '• Added "Need DL // incorrect balances" to the UW Follow-Up Helper list',
+      '• DL Follow-Up Scanner now also finds and highlights "Need DL // incorrect balances"'
     ]
   };
 
@@ -675,6 +674,7 @@ if (lmsUwAssistantModuleEnabled('followupHelper')) {
     'Need DL or redo Yodlee',
     'Need DL // empty IBV',
     'Need DL // short IBV',
+    'Need DL // incorrect balances',
     'Need Bank ACC Confirmation',
     'Need PF Confirmation',
 
@@ -1254,6 +1254,10 @@ if (lmsUwAssistantModuleEnabled('dlFollowupScan')) {
     {
       label: 'Need DL // short IBV',
       regex: /Need\s*DL\s*\/\s*\/\s*short\s*IBV/i
+    },
+    {
+      label: 'Need DL // incorrect balances',
+      regex: /Need\s*DL\s*\/\s*\/\s*incorrect\s*balances?/i
     }
   ];
 
